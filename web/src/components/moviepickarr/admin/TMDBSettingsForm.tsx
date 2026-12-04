@@ -612,7 +612,7 @@ export const TMDBSettingsForm = memo(function TMDBSettingsForm({
     setFeedback("");
   }, [baseConfig.revision, dirty, serverConfig]);
   const testConnection = useMutation({
-    mutationFn: testTMDBConnection,
+    mutationFn: (draft: TMDBDraftRequest) => testTMDBConnection(draft),
     onSuccess: (result) => {
       setIssues({});
       setFeedback("");
@@ -641,7 +641,7 @@ export const TMDBSettingsForm = memo(function TMDBSettingsForm({
     void queryClient.invalidateQueries({ queryKey: IntegrationKeys.runHistory() });
   };
   const saveChanges = useMutation({
-    mutationFn: saveTMDBIntegration,
+    mutationFn: (draft: TMDBDraftRequest) => saveTMDBIntegration(draft),
     onSuccess: acceptSavedConfig,
     onError: (error, request) => {
       setSavedMessage("");

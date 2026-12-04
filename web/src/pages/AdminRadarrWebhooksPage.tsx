@@ -9,6 +9,7 @@ import {
   RadarrKeys,
   testRadarrWebhook,
   updateRadarrWebhook,
+  type RadarrID,
   type RadarrWebhook,
 } from "@/api/radarr";
 
@@ -28,7 +29,7 @@ export function AdminRadarrWebhooksPage() {
   const [editing, setEditing] = useState<RadarrWebhook | "new" | null>(null);
   const [archiving, setArchiving] = useState<RadarrWebhook | null>(null);
   const test = useMutation({
-    mutationFn: testRadarrWebhook,
+    mutationFn: (id: RadarrID) => testRadarrWebhook(id),
     onSuccess: (tested) => {
       toast.success(`Test delivered to ${tested.name}`);
       queryClient.setQueryData<RadarrWebhook[]>(RadarrKeys.webhooks(), (current) =>
@@ -61,7 +62,7 @@ export function AdminRadarrWebhooksPage() {
     },
   });
   const archive = useMutation({
-    mutationFn: archiveRadarrWebhook,
+    mutationFn: (id: RadarrID) => archiveRadarrWebhook(id),
     onSuccess: () => {
       setArchiving(null);
       void queryClient.invalidateQueries({ queryKey: RadarrKeys.webhooks() });

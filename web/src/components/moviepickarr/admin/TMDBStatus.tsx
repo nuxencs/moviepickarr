@@ -113,7 +113,7 @@ export function TMDBStatus({ config }: { config: TMDBIntegration }) {
     },
   });
   const cancel = useMutation({
-    mutationFn: cancelIntegrationRun,
+    mutationFn: (runID: number) => cancelIntegrationRun(runID),
     onSuccess: () => {
       setFeedback("Cancellation requested. The active request will finish first.");
       void queryClient.invalidateQueries({ queryKey: IntegrationKeys.tmdb() });

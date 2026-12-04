@@ -31,7 +31,7 @@ RUN --network=none --mount=target=. \
     go build -ldflags "-s -w -X main.version=${VERSION} -X main.commit=${REVISION} -X main.date=${BUILDTIME}" -o /out/bin/moviepickarr main.go
 
 # build runner
-FROM alpine:latest@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runner
+FROM alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runner
 
 LABEL org.opencontainers.image.source="https://github.com/nuxencs/moviepickarr"
 LABEL org.opencontainers.image.licenses="MIT"
